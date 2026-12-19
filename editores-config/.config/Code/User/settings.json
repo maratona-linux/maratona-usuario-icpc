@@ -1,4 +1,7 @@
 {
+	"workbench.welcomePage.experimentalOnboarding": false,
+	"chat.disableAIFeatures": true,
+	"workbench.secondarySideBar.defaultVisibility": "hidden",
 	"C_Cpp.intelliSenseCacheSize": 256,
 	"vim.disableExtension": true,
 	"telemetry.telemetryLevel": "off",
