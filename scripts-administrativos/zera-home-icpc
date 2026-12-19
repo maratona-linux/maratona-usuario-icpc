@@ -69,6 +69,21 @@ find /usr/share/maratona-usuario-icpc/editores-config \
 	-exec cp --archive --verbose {} /home/icpc \;
 printf "OK\n"
 
+# Chaveiro "login" sem senha. Com o autologin o PAM não tem senha para criar nem
+# destravar um chaveiro, e o primeiro programa que guarda uma senha pelo
+# libsecret (o VS Code sem o password-store do argv.json, por exemplo) pedia
+# para criar um ("Choose password for new keyring"). O formato texto do
+# gnome-keyring não tem senha e nunca fica trancado; o que for guardado nele
+# fica legível na home, que é apagada entre as provas. O pacote instala os
+# arquivos com 644, e o chaveiro fica só para o icpc, como o gnome-keyring o
+# criaria.
+printf "\nSetting up the icpc keyring\n"
+if [ -d /home/icpc/.local/share/keyrings ]; then
+	chmod 700 /home/icpc/.local/share/keyrings
+	chmod 600 /home/icpc/.local/share/keyrings/*
+fi
+printf "OK\n"
+
 # Copiando os atalhos da documentação para o o Desktop
 printf "\nCopying .desktop files\n"
 mkdir -p /home/icpc/Desktop/
